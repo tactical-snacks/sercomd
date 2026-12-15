@@ -1,7 +1,6 @@
 # sercomd
 
 Tray app that shows a notification when a COM port appears or disappears, and lists the current ports when you press a hotkey.
-
 ## Install
 
 Run `sercomd-setup-<version>.exe` from [Releases](https://github.com/tactical-snacks/sercomd/releases). It installs for the current user only (no admin) into `%LOCALAPPDATA%\Programs\sercomd`. An option (on by default) starts sercomd at login. The setup exe isn't code-signed, so SmartScreen will warn: click **More info**, then **Run anyway**.
@@ -33,3 +32,7 @@ If `include` is set, only ports that match it are reported. A pattern can match 
 - Ports come from SetupAPI: the Ports class plus the COM port interface. Anything else in `HARDWARE\DEVICEMAP\SERIALCOMM` is added by name only. Bluetooth and virtual ports are listed too; use `exclude` to hide them.
 - A message of up to 2 lines is a Windows toast (Do Not Disturb hides it). Anything longer goes in sercomd's own popup in the bottom-right corner, because toasts cut text off at 4 lines. The popup doesn't take focus, closes when clicked, and closes after 6 s unless the mouse is over it.
 - The hotkey is global, so the app that holds it takes it from every other app. `Ctrl+Shift+C` is also copy in Windows Terminal and DevTools in browsers.
+
+## AI disclosure
+
+This project was written with the help of AI (Claude Code).
