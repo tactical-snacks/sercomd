@@ -8,7 +8,7 @@ Run `sercomd-setup-<version>.exe` from [Releases](https://github.com/tactical-sn
 
 ## Build
 
-`build.cmd` builds `sercomd.exe` with the C# compiler that ships with Windows (.NET Framework 4.8). No SDK needed. The icon is Device Manager's "Ports (COM & LPT)" icon. On the first build, `icon.ps1` copies it out of `setupapi.dll` into `sercomd.ico`, so the icon file isn't in the repo.
+`build.cmd` builds `sercomd.exe` with the C# compiler that ships with Windows (.NET Framework 4.8). No SDK needed. `icon.ps1` draws `sercomd.ico`; rerun it only to change the icon.
 
 To build the installer, run `ISCC sercomd.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)). It writes `dist\sercomd-setup-<version>.exe`. The version comes from `AssemblyInformationalVersion` in `sercomd.cs`.
 

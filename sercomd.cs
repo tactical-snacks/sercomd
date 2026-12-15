@@ -17,8 +17,8 @@ using Microsoft.Win32.SafeHandles;
 
 [assembly: AssemblyTitle("sercomd")]
 [assembly: AssemblyProduct("sercomd")]
-[assembly: AssemblyVersion("0.1.0")]
-[assembly: AssemblyInformationalVersion("0.1.0")] // installer version comes from here
+[assembly: AssemblyVersion("0.1.1")]
+[assembly: AssemblyInformationalVersion("0.1.1")] // installer version comes from here
 
 static class Program
 {
@@ -71,7 +71,7 @@ class TrayApp : ApplicationContext
         menu.Items.Add("Exit", null, delegate { ExitThread(); });
         menu.Opening += delegate { startup.Checked = IsStartup(); };
 
-        tray.Icon = PortsIcon();
+        tray.Icon = TrayIcon();
         tray.ContextMenuStrip = menu;
         tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) ShowList(); };
         tray.Visible = true;
@@ -147,12 +147,11 @@ class TrayApp : ApplicationContext
         tray.Text = "sercomd: " + ports.Count(cfg.Allows) + " COM port(s)";
     }
 
-    // Device Manager's "Ports (COM & LPT)" icon, loaded from Windows at tray size.
-    static Icon PortsIcon()
+    // The exe's own icon (sercomd.ico, built in by build.cmd) at tray size.
+    static Icon TrayIcon()
     {
         var small = new IntPtr[1];
-        if (ExtractIconEx(Environment.ExpandEnvironmentVariables(@"%SystemRoot%\System32\setupapi.dll"), -23, null, small, 1) > 0
-            && small[0] != IntPtr.Zero)
+        if (ExtractIconEx(Application.ExecutablePath, 0, null, small, 1) > 0 && small[0] != IntPtr.Zero)
             return Icon.FromHandle(small[0]);
         return SystemIcons.Application;
     }
