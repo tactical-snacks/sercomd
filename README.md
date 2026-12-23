@@ -1,6 +1,11 @@
 # sercomd
 
 Tray app that shows a notification when a COM port appears or disappears, and lists the current ports when you press a hotkey.
+
+| Port plugged in | Hotkey: current ports |
+| --- | --- |
+| ![Windows toast: Connected, COM7 - Silicon Labs CP210x USB to UART Bridge](docs/toast.png) | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/ports-dark.png"><img alt="sercomd popup listing four COM ports" src="docs/ports.png"></picture> |
+
 ## Install
 
 Run `sercomd-setup-<version>.exe` from [Releases](https://github.com/tactical-snacks/sercomd/releases). It installs for the current user only (no admin) into `%LOCALAPPDATA%\Programs\sercomd`. An option (on by default) starts sercomd at login. The setup exe isn't code-signed, so SmartScreen will warn: click **More info**, then **Run anyway**.
@@ -14,6 +19,9 @@ To build the installer, run `ISCC sercomd.iss` ([Inno Setup 6](https://jrsoftwar
 ## Use
 
 - Run `sercomd.exe`. **Start at login** in the tray menu turns starting at login on or off (it's stored in the HKCU Run key).
+
+  ![sercomd tray menu](docs/menu.png)
+
 - Hotkey (default `Ctrl+Shift+C`) or left-click the tray icon: list the current ports.
 - Config is `sercomd.ini`, next to the exe. It's created on first run. After editing, use **Reload config** in the tray menu.
 
