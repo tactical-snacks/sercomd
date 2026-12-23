@@ -47,7 +47,7 @@ class TrayApp : ApplicationContext
     readonly NotifyIcon tray = new NotifyIcon();
     readonly MsgWindow win = new MsgWindow();
     readonly System.Windows.Forms.Timer debounce = new System.Windows.Forms.Timer();
-    readonly ToolStripMenuItem startup;
+    readonly MenuItem startup;
     Dictionary<string, string> ports;
     Config cfg;
     Popup popup;
@@ -61,18 +61,20 @@ class TrayApp : ApplicationContext
         debounce.Tick += delegate { debounce.Stop(); Rescan(); };
         win.Received += OnMessage;
 
-        startup = new ToolStripMenuItem("Start at login", null, delegate { SetStartup(!IsStartup()); });
-        var menu = new ContextMenuStrip();
-        menu.Items.Add("Show ports", null, delegate { ShowList(); });
-        menu.Items.Add("Edit config", null, delegate { Process.Start("notepad.exe", "\"" + Config.FilePath + "\""); });
-        menu.Items.Add("Reload config", null, delegate { Reload(); });
-        menu.Items.Add(startup);
-        menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("Exit", null, delegate { ExitThread(); });
-        menu.Opening += delegate { startup.Checked = IsStartup(); };
+        // Native Win32 menu (looks like other Windows menus, lighter than ContextMenuStrip).
+        startup = new MenuItem("Start at login", delegate { SetStartup(!IsStartup()); });
+        var menu = new ContextMenu(new[] {
+            new MenuItem("Show ports", delegate { ShowList(); }),
+            new MenuItem("Edit config", delegate { Process.Start("notepad.exe", "\"" + Config.FilePath + "\""); }),
+            new MenuItem("Reload config", delegate { Reload(); }),
+            startup,
+            new MenuItem("-"),
+            new MenuItem("Exit", delegate { ExitThread(); }),
+        });
+        menu.Popup += delegate { startup.Checked = IsStartup(); };
 
         tray.Icon = TrayIcon();
-        tray.ContextMenuStrip = menu;
+        tray.ContextMenu = menu;
         tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) ShowList(); };
         tray.Visible = true;
 
