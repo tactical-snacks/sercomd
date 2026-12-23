@@ -22,7 +22,7 @@ To build the installer, run `ISCC sercomd.iss` ([Inno Setup 6](https://jrsoftwar
 
   ![sercomd tray menu](docs/menu.png)
 
-- Hotkey (default `Ctrl+Shift+C`) or left-click the tray icon: list the current ports.
+- Hotkey (default `Ctrl+Shift+C`) or left-click the tray icon: list the current ports. To turn the hotkey off, leave it empty (`hotkey=`).
 - Config is `sercomd.ini`, next to the exe. It's created on first run. After editing, use **Reload config** in the tray menu.
 
 ```ini
