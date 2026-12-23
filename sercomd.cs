@@ -17,8 +17,8 @@ using Microsoft.Win32.SafeHandles;
 
 [assembly: AssemblyTitle("sercomd")]
 [assembly: AssemblyProduct("sercomd")]
-[assembly: AssemblyVersion("0.1.1")]
-[assembly: AssemblyInformationalVersion("0.1.1")] // installer version comes from here
+[assembly: AssemblyVersion("1.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0")] // installer version comes from here
 
 static class Program
 {
